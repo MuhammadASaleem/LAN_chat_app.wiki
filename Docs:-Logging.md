@@ -1,0 +1,11 @@
+Here's what the above code is doing:
+1. Create a logger object.
+2. Create a stream handler object.
+3. Create a file handler object.
+4. Set the stream handler's logging level to WARNING.
+5. Set the file handler's logging level to ERROR.
+6. Create a formatter object.
+7. Set the stream handler's formatter to the formatter object.
+8. Set the file handler's formatter to the formatter object.
+9. Add the stream handler to the logger.
+10. Add the file handler to the logger.
