@@ -74,7 +74,7 @@ Attempts to connect to any open servers, if one connects it won't open its own.
     `my_socket.connect((socket.gethostbyname(socket.gethostname()), port))`  
     `print(f"Connected to {socket.gethostbyname(socket.gethostname())}")`  
 
-Makes its own server if it is unable to connect to any.  
+Makes its own server in a new thread if it is unable to connect to any.  
 
 ***
 
