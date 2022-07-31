@@ -1,14 +1,15 @@
-1. #Logging 
-2. logger = logging.getLogger(__name__) 
-3. stream = logging.StreamHandler() 
-4. file = logging.FileHandler('server.log') 
-5. stream.setLevel(logging.WARNING) 
-6. file.setLevel(logging.ERROR) 
-7. formater = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s', datefmt='%m/%d/%Y %H:%M:%S') 
-8. stream.setFormatter(formater) 
-9. file.setFormatter(formater) 
-10. logger.addHandler(stream) 
-11. logger.addHandler(file)
+    #Logging 
+
+    logger = logging.getLogger(__name__) 
+    stream = logging.StreamHandler() 
+    file = logging.FileHandler('server.log') 
+    stream.setLevel(logging.WARNING) 
+    file.setLevel(logging.ERROR) 
+    formater = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s', datefmt='%m/%d/%Y %H:%M:%S') 
+    stream.setFormatter(formater) 
+    file.setFormatter(formater) 
+    logger.addHandler(stream) 
+    logger.addHandler(file)
 
 ***
 
@@ -25,3 +26,5 @@ Here's what the # Logging code is doing:
 10. Add the file handler to the logger.
 
 It should be near the beginning of each .py file.
+> Notes:  
+This is mainly to use the logging package for errors and such, its to replace just printing the errors.
