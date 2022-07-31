@@ -43,16 +43,41 @@ Thread that listens for new clients and creates new threads to listen on each cl
     def start_listenning_thread(self, client):  
         self.client_thread = threading.Thread(  
             target=self.listen_thread,  
-            args=(client,),   # the list of argument for the function  
-            daemon=True`  
+            args=(client,)   # the list of argument for the function    
         )  
 
-        self.client_thread.start()  
+        self.client_thread.start()
 
-hi
+Method that creates a thread to listen to a client.
 
+***
 
+    def listen_thread(self, client):
+        while True:
+            if self.die:
+                self.close()
+            message = client.recv(1024).decode()
+            if message:
+                logger.info(f"Received message : {message}")
+                self.broadcast(message)
+            else:
+                logger.warning(f"client has been disconnected : {client}")
+                return
 
+Method that listens to a client (is usually a thread).
+
+***
+
+    def broadcast(self, message):
+        for client in self.broadcast_list:
+            try:
+                client.send(message.encode())
+            except:
+                self.broadcast_list.remove(client)
+                logger.info(f"Client removed : {client}")
+
+Method that sends a message to all clients in a broadcast list.  
+_also removes the client from the list if it can't._
 
 
 
